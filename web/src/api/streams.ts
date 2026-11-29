@@ -196,6 +196,7 @@ export const publicStreamQuery = (name: string) =>
           title: z.string(),
           live: z.boolean(),
           available: z.boolean(),
+          hls_protected: z.boolean().optional(),
           abr_ready: z.boolean().optional(),
         }),
         undefined,

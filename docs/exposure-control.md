@@ -50,7 +50,7 @@ sidecar (uid 10002)                         host (root)
 On the Docker host, from a checkout of this repository (the binary is taken from the image the stack runs):
 
 ```bash
-sudo deploy/portgate/install.sh ghcr.io/greatmastix/mediamtxui:latest
+sudo deploy/portgate/install.sh ghcr.io/samuelhalder/mediamtxui:latest
 ```
 
 It installs `/usr/local/sbin/mtx-portgate`, the policy `/etc/mtx-portgate/policy.json` (kept if it exists;
@@ -61,7 +61,7 @@ until the sidecar asks. Run it again after updating the image, so that helper an
 Then add the exposure override to the stack. Download it next to `compose.yaml`:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.exposure.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.exposure.yaml
 ```
 
 add this line to `.env`, so that every `docker compose` command (upgrades included) uses it (with your own reverse

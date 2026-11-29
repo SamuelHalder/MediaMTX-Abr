@@ -8,7 +8,7 @@ Docker is installed ([Install Docker](install-docker.md)), and that your domain 
 
 > [!TIP]
 > **The quick way:** the [install script](install-script.md) does everything on this page (and installs Docker) with
-> one command: `curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash`.
+> one command: `curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash`.
 
 ## The short version
 
@@ -17,11 +17,11 @@ mkdir mediamtx-ui && cd mediamtx-ui
 ```
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
 ```
 
 ```bash
-curl -fsSL -o .env https://github.com/greatmastix/MediaMTXUI/releases/latest/download/env.example
+curl -fsSL -o .env https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/env.example
 ```
 
 Set `DOMAIN` (and `ACME_EMAIL`) in `.env`, then:
@@ -59,11 +59,11 @@ that release and the MediaMTX it was tested with), and an example settings file.
 release. The second command saves the example directly as `.env`, the file Docker Compose reads settings from:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
 ```
 
 ```bash
-curl -fsSL -o .env https://github.com/greatmastix/MediaMTXUI/releases/latest/download/env.example
+curl -fsSL -o .env https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/env.example
 ```
 
 Neither prints anything when it works. Check that both files are there (`-a` also lists files whose name starts with

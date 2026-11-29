@@ -245,7 +245,7 @@ func TestStepUpRoutes(t *testing.T) {
 		"PUT /api/v1/exposure/{id}", "DELETE /api/v1/exposure/{id}", "POST /api/v1/exposure/close-all", "PUT /api/v1/exposure/auto",
 		"PUT /api/v1/config", "POST /api/v1/config/snapshots/{id}/restore", "PUT /api/v1/account/step-up",
 		"PUT /api/v1/backups/passphrase", "PUT /api/v1/backups/schedule", "DELETE /api/v1/backups/{name}",
-		"POST /api/v1/backups/{name}/restore",
+		"POST /api/v1/backups/{name}/restore", "PUT /api/v1/playback-security",
 	}
 	slices.Sort(got)
 	slices.Sort(want)

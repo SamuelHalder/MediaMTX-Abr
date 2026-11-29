@@ -5,7 +5,7 @@ the sidecar then serves plain HTTP on `127.0.0.1:8080`, and gets no certificate 
 next to `compose.yaml`:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.behind-proxy.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.behind-proxy.yaml
 ```
 
 add this line to `.env`, so that every `docker compose` command (upgrades included) uses both files:

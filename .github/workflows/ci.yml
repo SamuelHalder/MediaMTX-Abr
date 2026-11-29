@@ -55,8 +55,8 @@ jobs:
           persist-credentials: false
       - name: Install with scripts/install.sh
         run: |
-          docker build -t ghcr.io/greatmastix/mediamtxui:ci .
-          docker build -f abr/Dockerfile -t ghcr.io/greatmastix/mediamtxui-abr:ci .
+          docker build -t ghcr.io/samuelhalder/mediamtxui:ci .
+          docker build -f abr/Dockerfile -t ghcr.io/samuelhalder/mediamtxui-abr:ci .
           mkdir dist
           sed 's/:-edge}/:-ci}/g' compose.yaml >dist/compose.yaml
           cp deploy/compose.lan.yaml dist/

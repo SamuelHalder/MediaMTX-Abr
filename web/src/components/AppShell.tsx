@@ -66,6 +66,7 @@ interface NavItem {
     | '/audit'
     | '/logs'
     | '/backups'
+    | '/playback-security'
   label: string
   icon: LucideIcon
   minRole: Role
@@ -89,6 +90,7 @@ const nav: NavItem[] = [
   { to: '/config', label: 'Configuration', icon: SlidersHorizontal, minRole: 'admin' },
   { to: '/audit', label: 'Audit log', icon: ScrollText, minRole: 'admin' },
   { to: '/logs', label: 'Logs', icon: FileText, minRole: 'admin' },
+  { to: '/playback-security', label: 'Playback Security', icon: Globe, minRole: 'admin' },
   { to: '/backups', label: 'Backups', icon: Archive, minRole: 'admin' },
   { to: '/account', label: 'Account', icon: UserRound, minRole: 'streamer', simple: true },
 ]

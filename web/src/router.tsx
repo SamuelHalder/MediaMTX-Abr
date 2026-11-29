@@ -188,6 +188,15 @@ const streamRoute = createRoute({
   },
 })
 
+const playbackSecurityRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/playback-security',
+  component: lazyRouteComponent(
+    () => import('@/pages/PlaybackSecurityPage'),
+    'PlaybackSecurityPage',
+  ),
+})
+
 const peopleRoute = createRoute({
   getParentRoute: () => appRoute,
   path: '/people',
@@ -402,6 +411,7 @@ const routeTree = rootRoute.addChildren([
     streamsRoute,
     streamRoute,
     peopleRoute,
+    playbackSecurityRoute,
     pathsRoute.addChildren([pathsIndexRoute, pathRoute]),
     recordingsRoute.addChildren([recordingsIndexRoute, recordingRoute]),
     accountRoute,

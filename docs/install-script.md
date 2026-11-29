@@ -9,7 +9,7 @@ address to open and the setup token. Running it again later upgrades to the newe
 Open a terminal on the machine ([how](install-docker.md#open-a-terminal-on-the-server)) and run:
 
 ```bash
-curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash
 ```
 
 (No `curl` yet? `sudo apt install curl` first.)
@@ -64,7 +64,7 @@ cd /opt/mediamtx-ui
 Run the same command again:
 
 ```bash
-curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash
 ```
 
 It finds the existing install, downloads the newest release's compose files (keeping your `.env`), pulls the images
@@ -75,7 +75,7 @@ and restarts. Make a backup first (**Backups** page, **Back up now**). Details: 
 To answer the questions in advance (for example in your own scripts), pass options after `bash -s --`:
 
 ```bash
-curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash -s -- --local --yes
+curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash -s -- --local --yes
 ```
 
 | Option | Meaning |
@@ -95,7 +95,7 @@ Piping a script from the internet into `sudo bash` runs it as root without showi
 download it, read it, then run it:
 
 ```bash
-curl -fsSL -o install.sh https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh
+curl -fsSL -o install.sh https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh
 ```
 
 ```bash

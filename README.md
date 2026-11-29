@@ -7,8 +7,8 @@
 Streams with their own pages and keys, a live view and multi-view, recordings, users and roles, forwarding to other
 platforms, holding screens, logs and backups. HTTPS with Let's Encrypt is built in.
 
-[![CI](https://github.com/greatmastix/MediaMTXUI/actions/workflows/ci.yml/badge.svg)](https://github.com/greatmastix/MediaMTXUI/actions/workflows/ci.yml)
-[![Release](https://github.com/greatmastix/MediaMTXUI/actions/workflows/release.yml/badge.svg)](https://github.com/greatmastix/MediaMTXUI/actions/workflows/release.yml)
+[![CI](https://github.com/SamuelHalder/MediaMTX-Abr/actions/workflows/ci.yml/badge.svg)](https://github.com/SamuelHalder/MediaMTX-Abr/actions/workflows/ci.yml)
+[![Release](https://github.com/SamuelHalder/MediaMTX-Abr/actions/workflows/release.yml/badge.svg)](https://github.com/SamuelHalder/MediaMTX-Abr/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![The dashboard](docs/screenshots/dashboard.png)
@@ -24,12 +24,21 @@ The script installs Docker Compose, Nginx, and Certbot, configures certificate r
 and starts MediaMTX, the sidecar, and the ABR worker. Nginx serves HTTPS, including WHIP signalling.
 MediaMTX receives RTMP, RTSP, SRT, and WebRTC media on its stream ports.
 
+Once this repository publishes a tagged release with both container images, you can install from its release asset:
+
+```bash
+curl -fsSLo deploy.sh https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/deploy.sh
+sudo bash deploy.sh
+```
+
+### Built-in HTTPS installer
+
 **On a fresh Linux machine** (Ubuntu, Debian, Raspberry Pi OS; a cloud server, a home server or a Raspberry Pi):
 
 **1. Run the installer**
 
 ```bash
-curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash
 ```
 
 It installs Docker if it is missing and asks how people will reach the server:
@@ -61,8 +70,8 @@ domain, follow [Local network only](docs/install-local.md) instead. Every step e
 
 ```bash
 mkdir mediamtx-ui && cd mediamtx-ui
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
-curl -fsSL -o .env https://github.com/greatmastix/MediaMTXUI/releases/latest/download/env.example
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
+curl -fsSL -o .env https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/env.example
 ```
 
 **2. Set your domain** in `.env` (and an e-mail address for Let's Encrypt, if you like):
@@ -120,6 +129,7 @@ apart.
   the stream's owner, an operator or an admin can make one private.
 - **Live view** in the browser over WebRTC, with an HLS fallback, a multi-view grid with saved layouts, and live
   charts of bandwidth and viewers (an hour live, 30 days of history).
+- **Playback Security** lets admins allow browser player domains and rotate signed HLS links. See [Playback Security](docs/playback-security.md).
 - **Adaptive bitrate** per stream with a configurable HLS ladder and an optional viewer hostname. See [ABR](docs/abr.md).
 - **Recordings** on a timeline per stream: play, download a range as MP4, delete. A storage budget deletes the
   oldest, and a free-space guard stops recording before the disk fills up.
@@ -158,13 +168,13 @@ The [documentation](docs/README.md) covers everything in detail:
 Installed with the installer: run it again, it keeps your settings.
 
 ```bash
-curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash
 ```
 
 Installed by hand: download the new release's `compose.yaml` (and any override you use), then recreate the stack:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
 docker compose pull && docker compose up -d
 ```
 

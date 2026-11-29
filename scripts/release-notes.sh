@@ -12,7 +12,7 @@ notes=$(awk -v head="## [$v]" '
   on && /^## \[/ { exit }
   on && /^\[[^]]+\]: / { exit }
   on { print }
-' CHANGELOG.md | sed -e '/./,$!d' -E -e "s#\]\(((docs/|SECURITY\.md|CONTRIBUTING\.md|README\.md)[^)]*)\)#](https://github.com/greatmastix/MediaMTXUI/blob/v$v/\1)#g")
+' CHANGELOG.md | sed -e '/./,$!d' -E -e "s#\]\(((docs/|SECURITY\.md|CONTRIBUTING\.md|README\.md)[^)]*)\)#](https://github.com/SamuelHalder/MediaMTX-Abr/blob/v$v/\1)#g")
 if [[ -z ${notes//[[:space:]]/} ]]; then
   echo "release-notes: CHANGELOG.md has no section \"## [$v]\" with notes: add it (move Unreleased there) first" >&2
   exit 1

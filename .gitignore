@@ -2,7 +2,9 @@
 /.cache
 /deploy/.dev/
 # a real deployment's settings and data
+/.env
 /deploy/.env
+/*.zip
 /deploy/data/
 
 node_modules/

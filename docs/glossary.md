@@ -12,7 +12,7 @@ up here. The words are grouped by topic.
 
 **Image**
 : The packaged program that a container is started from, downloaded from the internet: for example
-  `ghcr.io/greatmastix/mediamtxui:1.2.3`. An image never changes; a new version is a new image.
+  `ghcr.io/samuelhalder/mediamtxui:1.2.3`. An image never changes; a new version is a new image.
 
 **Container**
 : A running copy of an image. MediaMTX UI runs two containers: `mediamtx` (the streaming server) and `sidecar` (the

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Installs mtx-portgate, the exposure-control helper (docs/exposure-control.md). Run as root from this directory:
-#   sudo ./install.sh [image]        the image the stack runs; default ghcr.io/greatmastix/mediamtxui:latest
+#   sudo ./install.sh [image]        the image the stack runs; default ghcr.io/samuelhalder/mediamtxui:latest
 # REQUESTS_DIR (default /var/lib/mtx-portgate-requests) is where the sidecar writes its requests: deploy/compose.
 # exposure.yaml mounts it as PORTGATE_DIR. Idempotent. An existing /etc/mtx-portgate/policy.json is kept (the
 # operator's ceiling); FORCE_POLICY=1 replaces it with this directory's. Undo with ./uninstall.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
-image=${1:-ghcr.io/greatmastix/mediamtxui:latest}
+image=${1:-ghcr.io/samuelhalder/mediamtxui:latest}
 requests=${REQUESTS_DIR:-/var/lib/mtx-portgate-requests}
 [[ $(id -u) -eq 0 ]] || { echo "install.sh: run as root" >&2; exit 1; }
 command -v ufw >/dev/null || { echo "install.sh: the helper drives ufw, which is not installed" >&2; exit 1; }

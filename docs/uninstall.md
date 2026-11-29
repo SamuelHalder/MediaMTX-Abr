@@ -97,7 +97,7 @@ docker image ls
 Remove MediaMTX UI's sidecar images (every version):
 
 ```bash
-docker image ls ghcr.io/greatmastix/mediamtxui -q | xargs -r docker image rm
+docker image ls ghcr.io/samuelhalder/mediamtxui -q | xargs -r docker image rm
 ```
 
 Remove the MediaMTX images, unless something else on the host uses MediaMTX:

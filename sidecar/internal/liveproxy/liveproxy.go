@@ -134,9 +134,16 @@ func escapePath(p string) string {
 }
 
 // HLS forwards one HLS request (a playlist or a segment) for path and file.
-func (p *Proxy) HLS(w http.ResponseWriter, r *http.Request, v Viewer, path, file string) {
+func (p *Proxy) HLS(w http.ResponseWriter, r *http.Request, v Viewer, path, file string, playbackToken ...string) {
+	token := ""
+	if len(playbackToken) > 0 {
+		token = playbackToken[0]
+	}
 	q := url.Values{}
 	for k, vs := range r.URL.Query() {
+		if k == PlaybackToken && token != "" {
+			continue
+		}
 		if !hlsQuery[k] || len(vs) != 1 || (k == "session" && !uuidString.MatchString(vs[0])) ||
 			(k != "session" && len(vs[0]) > 16) {
 			http.Error(w, "unexpected query parameter", http.StatusBadRequest)
@@ -198,13 +205,29 @@ func (p *Proxy) HLS(w http.ResponseWriter, r *http.Request, v Viewer, path, file
 			h.Set(k, v)
 		}
 	}
-	h.Set("Cache-Control", "no-store")
+	h.Set("Cache-Control", "private, no-store")
+	if token != "" && resp.StatusCode == http.StatusOK && strings.HasSuffix(file, ".m3u8") {
+		h.Del("Content-Length")
+		if r.Method == http.MethodHead {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		body, err := ReadPlaylist(resp.Body, token)
+		if err != nil {
+			http.Error(w, "Cannot read playlist", http.StatusBadGateway)
+			return
+		}
+		_, _ = io.WriteString(w, body)
+		return
+	}
 	if resp.StatusCode == http.StatusUnauthorized {
 		w.WriteHeader(http.StatusForbidden) // the ticket was refused: the sidecar's problem, not the browser's session
 	} else {
 		w.WriteHeader(resp.StatusCode)
 	}
-	_, _ = io.Copy(w, resp.Body)
+	if r.Method != http.MethodHead {
+		_, _ = io.Copy(w, resp.Body)
+	}
 }
 
 func (p *Proxy) cookie(key string) string {

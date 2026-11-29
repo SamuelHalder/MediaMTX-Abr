@@ -23,6 +23,7 @@ New here? Read [Before you start](before-you-start.md) first: it helps you choos
 |---|---|
 | [Streams](streams.md) | Creating streams, keys, public and private streams, guest keys |
 | [Encoders](encoders.md) | OBS, ffmpeg, IP cameras, phones; which protocol to choose |
+| [Playback Security](playback-security.md) | Allow browser player domains and rotate signed HLS links |
 | [Adaptive bitrate](abr.md) | Configure an HLS quality ladder and an optional viewer subdomain |
 | [Watching](watching.md) | The player, the multi-view grid, watch links, external players |
 | [Forwarding](forwarding.md) | Sending a stream on to YouTube, Twitch and other servers |
@@ -59,4 +60,4 @@ New here? Read [Before you start](before-you-start.md) first: it helps you choos
 | [MediaMTX API coverage](api-coverage.md) | Which MediaMTX API calls the UI proxies, and for which role (for developers) |
 
 Found a mistake, or something missing? Open an issue on
-[GitHub](https://github.com/greatmastix/MediaMTXUI/issues). Security problems: see [SECURITY.md](../SECURITY.md).
+[GitHub](https://github.com/SamuelHalder/MediaMTX-Abr/issues). Security problems: see [SECURITY.md](../SECURITY.md).

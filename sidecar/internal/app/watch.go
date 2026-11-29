@@ -33,7 +33,9 @@ func (s *Server) watchHLS(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not_found", "No such stream.")
 		return
 	}
-	s.d.Watch.HLS(w, r, s.viewer(r), path, file)
+	if token, ok := s.authorizeHLS(w, r, path); ok {
+		s.d.Watch.HLS(w, r, s.viewer(r), path, file, token)
+	}
 }
 
 func (s *Server) watchWHEP(w http.ResponseWriter, r *http.Request) {
@@ -166,6 +168,13 @@ func (s *Server) externalOffer(kind string) http.HandlerFunc {
 		if err := pathname.Valid(path); err != nil {
 			http.Error(w, "invalid path name", http.StatusBadRequest)
 			return
+		}
+		if kind == "whep" {
+			policy, err := s.playbackPolicy(r.Context())
+			if err != nil || (policy.Key != "" && !s.playbackReadKey(r, path)) {
+				http.Error(w, "Use an authorized playback link", http.StatusForbidden)
+				return
+			}
 		}
 		s.d.Watch.ExternalOffer(w, r, kind, path, clientip.From(r.Context()).IP, "/rtc-session/")
 	}

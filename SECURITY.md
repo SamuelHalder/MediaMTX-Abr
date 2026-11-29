@@ -5,9 +5,8 @@ reports are welcome and taken seriously.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Report it privately, either through GitHub's
-[private vulnerability reporting](https://github.com/greatmastix/MediaMTXUI/security/advisories/new) or by e-mail to
-greatmastix@gmail.com, with what you found, how to reproduce it, and the version (`docker compose exec sidecar
+Please do not open a public issue. Report it privately through GitHub's
+[private vulnerability reporting](https://github.com/SamuelHalder/MediaMTX-Abr/security/advisories/new), with what you found, how to reproduce it, and the version (`docker compose exec sidecar
 /mtxui version`). You will get an answer within a week; a fix for a confirmed issue is released as soon as it is ready,
 and you are credited in its release notes unless you prefer not to be.
 

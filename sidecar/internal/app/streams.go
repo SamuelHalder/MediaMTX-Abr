@@ -826,10 +826,11 @@ func (s *Server) streamHistory(w http.ResponseWriter, r *http.Request) {
 
 // PublicStream is what the watch link's page learns about a public stream.
 type PublicStream struct {
-	ABRReady bool   `json:"abr_ready"`
-	Name     string `json:"name"`
-	Title    string `json:"title"`
-	Live     bool   `json:"live"`
+	HLSProtected bool   `json:"hls_protected,omitempty"`
+	ABRReady     bool   `json:"abr_ready"`
+	Name         string `json:"name"`
+	Title        string `json:"title"`
+	Live         bool   `json:"live"`
 	// Available: something plays: the stream, or its holding screen while nobody streams.
 	Available bool `json:"available"`
 }
@@ -861,8 +862,9 @@ func (s *Server) publicStreamGet(w http.ResponseWriter, r *http.Request) {
 	if raw := s.d.Live.Path(st.Name); raw != nil {
 		_ = json.Unmarshal(raw, &p)
 	}
+	policy, policyErr := s.playbackPolicy(r.Context())
 	w.Header().Set("Cache-Control", "no-store")
-	writeJSON(w, http.StatusOK, PublicStream{Name: st.Name, Title: st.Title, Live: p.Online, Available: p.Available, ABRReady: s.abrStatus(st, s.readMTXConfig()).State == "transcoding"})
+	writeJSON(w, http.StatusOK, PublicStream{HLSProtected: policyErr != nil || policy.Key != "", Name: st.Name, Title: st.Title, Live: p.Online, Available: p.Available, ABRReady: s.abrStatus(st, s.readMTXConfig()).State == "transcoding"})
 }
 
 // publicHLS proxies a public stream's HLS for anyone (the watch link's fallback when WebRTC does not connect).
@@ -872,9 +874,13 @@ func (s *Server) publicHLS(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "invalid", "Invalid path or file.")
 		return
 	}
-	if _, ok := s.publicStream(w, r, path); !ok {
+	st, err := s.d.Store.StreamByName(r.Context(), path)
+	if err != nil || (!st.Public && !s.mayWatch(r, path) && !s.playbackReadKey(r, path)) {
+		writeError(w, http.StatusNotFound, "not_found", "No such stream.")
 		return
 	}
 	ip := clientip.From(r.Context()).IP
-	s.d.Watch.HLS(w, r, liveproxy.Viewer{Session: "public:" + ip.String(), User: "public", Client: ip}, path, file)
+	if token, ok := s.authorizeHLS(w, r, path); ok {
+		s.d.Watch.HLS(w, r, liveproxy.Viewer{Session: "public:" + ip.String(), User: "public", Client: ip}, path, file, token)
+	}
 }

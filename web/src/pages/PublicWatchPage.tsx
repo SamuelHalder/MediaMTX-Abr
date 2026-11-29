@@ -38,6 +38,10 @@ export function PublicWatchPage({ name }: { name: string }) {
         <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
           There is no public stream at this address.
         </p>
+      ) : s?.hls_protected ? (
+        <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+          Ask the stream administrator for a protected playlist link.
+        </p>
       ) : s?.live || s?.available ? (
         <Player path={s.name} adaptive={s.abr_ready} public className="w-full" />
       ) : (

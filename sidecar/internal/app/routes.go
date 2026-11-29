@@ -76,12 +76,14 @@ func (s *Server) Public() http.Handler {
 		// A public stream's watch link: anyone, no session. WebRTC goes through /whep/<path>.
 		s.handle(api, http.MethodGet, "/v1/public/streams/*", Public, s.publicStreamGet)
 		s.handle(api, http.MethodGet, "/v1/public/hls/*", Public, s.publicHLS)
+		s.handle(api, http.MethodHead, "/v1/public/hls/*", Public, s.publicHLS)
 		s.handle(api, http.MethodGet, "/v1/status", Viewer, s.status)
 		s.handle(api, http.MethodGet, "/v1/events", Streamer, s.events) // a streamer's is scoped to its streams
 		s.handle(api, http.MethodGet, "/v1/metrics/history", Viewer, s.history)
 
 		// Watching: streamers only their own streams (mayWatch); a WHEP session belongs to whoever started it.
 		s.handle(api, http.MethodGet, "/v1/live/hls/*", Streamer, s.watchHLS)
+		s.handle(api, http.MethodHead, "/v1/live/hls/*", Streamer, s.watchHLS)
 		s.handle(api, http.MethodPost, "/v1/live/whep/*", Streamer, s.watchWHEP)
 		s.handle(api, http.MethodPatch, "/v1/live/whep-session/{id}", Streamer, s.watchWHEPSession)
 		s.handle(api, http.MethodDelete, "/v1/live/whep-session/{id}", Streamer, s.watchWHEPSession)
@@ -126,6 +128,10 @@ func (s *Server) Public() http.Handler {
 		s.handleStepUp(api, http.MethodDelete, "/v1/users/{id}/sessions", Admin, s.userSessionsEnd)
 		s.handleStepUp(api, http.MethodDelete, "/v1/users/{id}/second-factor", Admin, s.userSecondFactorReset)
 		s.handleStepUp(api, http.MethodPut, "/v1/users/{id}/password", Admin, s.userPassword)
+		s.handle(api, http.MethodGet, "/v1/playback-security", Admin, s.playbackSecurityGet)
+		s.handleStepUp(api, http.MethodPut, "/v1/playback-security", Admin, s.playbackSecurityPut)
+		s.handle(api, http.MethodOptions, "/v1/public/hls/*", Public, s.hlsOptions)
+		s.handle(api, http.MethodOptions, "/v1/live/hls/*", Public, s.hlsOptions)
 		s.handle(api, http.MethodGet, "/v1/backups", Admin, s.backupsList)
 		s.handle(api, http.MethodPost, "/v1/backups", Admin, s.backupCreate)
 		s.handleStepUp(api, http.MethodPut, "/v1/backups/passphrase", Admin, s.backupPassphrase)
@@ -177,6 +183,8 @@ func (s *Server) Public() http.Handler {
 		r.Method(m, "/rtc-session/{id}", http.HandlerFunc(s.externalSession))
 	}
 
+	s.routes = append(s.routes, Route{http.MethodOptions, "/abr/*", Public, false})
+	r.Options("/abr/*", s.hlsOptions)
 	for _, method := range []string{http.MethodGet, http.MethodHead} {
 		s.routes = append(s.routes, Route{method, "/abr/*", Public, false})
 		r.MethodFunc(method, "/abr/*", s.abrFile)

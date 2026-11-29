@@ -352,7 +352,7 @@ disk). New installs have `%z` in `recordPath` from the start and do not show the
 
 ## Reporting a problem
 
-Bug reports are welcome on [GitHub issues](https://github.com/greatmastix/MediaMTXUI/issues). Please include:
+Bug reports are welcome on [GitHub issues](https://github.com/SamuelHalder/MediaMTX-Abr/issues). Please include:
 
 1. **The version:**
 

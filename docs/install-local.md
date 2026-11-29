@@ -8,7 +8,7 @@ people reach from anywhere, use the [public install](install.md) instead.
 
 > [!TIP]
 > **The quick way:** the [install script](install-script.md) does all of this (and installs Docker): run
-> `curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash` and choose
+> `curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash` and choose
 > **2, on this local network only**.
 
 ## Install
@@ -26,15 +26,15 @@ Run every command on this page from this folder.
 The main file, the settings file, and the add-on for local networks:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
 ```
 
 ```bash
-curl -fsSL -o .env https://github.com/greatmastix/MediaMTXUI/releases/latest/download/env.example
+curl -fsSL -o .env https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/env.example
 ```
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.lan.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.lan.yaml
 ```
 
 Check that all three are there:

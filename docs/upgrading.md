@@ -12,7 +12,7 @@ version, and what to do if an upgrade goes wrong. It is for whoever looks after 
 In the directory with your `compose.yaml` and `.env` (usually `~/mediamtx-ui`):
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
 ```
 
 ```bash
@@ -59,7 +59,7 @@ guaranteed way back, you can also copy the Docker volumes themselves (see
 
 ### 2. Read the release notes
 
-The [releases page](https://github.com/greatmastix/MediaMTXUI/releases) lists every release with what changed.
+The [releases page](https://github.com/SamuelHalder/MediaMTX-Abr/releases) lists every release with what changed.
 Skim the notes of every release between yours and the new one. To find out which version you run:
 
 ```bash
@@ -85,7 +85,7 @@ cd ~/mediamtx-ui
 Download the latest release's `compose.yaml` over your old one:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.yaml
 ```
 
 `-O` saves it under its own name, `compose.yaml`, which replaces the old file. Do not edit it: settings of your own go
@@ -97,15 +97,15 @@ If your `.env` has a `COMPOSE_FILE=` line, it lists the overrides you use. Downl
 same way. Only download the ones you actually use:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.behind-proxy.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.behind-proxy.yaml
 ```
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.lan.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.lan.yaml
 ```
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/latest/download/compose.exposure.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/compose.exposure.yaml
 ```
 
 ### 5. Pull the new images and restart
@@ -137,7 +137,7 @@ Both containers should be `Up`, and the sidecar should say `(healthy)` after a f
 ```
 NAME                     IMAGE                                      STATUS
 mediamtx-ui-mediamtx-1   bluenviron/mediamtx:1.21.1@sha256:…        Up 1 minute
-mediamtx-ui-sidecar-1    ghcr.io/greatmastix/mediamtxui:1.2.4       Up 1 minute (healthy)
+mediamtx-ui-sidecar-1    ghcr.io/samuelhalder/mediamtxui:1.2.4       Up 1 minute (healthy)
 ```
 
 Then check the version again:
@@ -161,7 +161,7 @@ formats. From an up-to-date checkout of the repository, naming the image your st
 6):
 
 ```bash
-sudo deploy/portgate/install.sh ghcr.io/greatmastix/mediamtxui:1.2.4
+sudo deploy/portgate/install.sh ghcr.io/samuelhalder/mediamtxui:1.2.4
 ```
 
 See [Exposure control](exposure-control.md#install) for the details.
@@ -172,7 +172,7 @@ To move to a release other than the latest, download from that release instead o
 1.2.3:
 
 ```bash
-curl -fsSLO https://github.com/greatmastix/MediaMTXUI/releases/download/v1.2.3/compose.yaml
+curl -fsSLO https://github.com/SamuelHalder/MediaMTX-Abr/releases/download/v1.2.3/compose.yaml
 ```
 
 The overrides are available from the same address. Then continue with `docker compose pull` and
@@ -199,7 +199,7 @@ To run it, take `compose.yaml` from the `main` branch instead of a release. On `
 MediaMTX version `main` is tested with:
 
 ```bash
-curl -fsSL -o compose.yaml https://raw.githubusercontent.com/greatmastix/MediaMTXUI/main/compose.yaml
+curl -fsSL -o compose.yaml https://raw.githubusercontent.com/SamuelHalder/MediaMTX-Abr/main/compose.yaml
 ```
 
 ```bash
@@ -250,5 +250,5 @@ docker image prune -a
 To remove one particular old image instead, name it (with the tag shown by `docker image ls`):
 
 ```bash
-docker image rm ghcr.io/greatmastix/mediamtxui:1.2.3
+docker image rm ghcr.io/samuelhalder/mediamtxui:1.2.3
 ```

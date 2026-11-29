@@ -76,6 +76,14 @@ viewer changing settings). An admin can change everything by design; the host an
   publish, never playback). The endpoint answers only MediaMTX.
   *Evidence:* `TestDecide`, `TestViewerTickets`, `TestGuestKeys`, `TestPublicStreams`, `TestInternalListener`.
 
+### Protected browser playback
+
+The admin's Playback Security page can generate a random signing key for shared HLS links and configure
+the domains allowed to read the playlists and segments through CORS. The signing key stays in SQLite.
+Each copied link contains a stream-specific bearer token. The sidecar verifies the token on each HLS
+request and strips it before forwarding source HLS requests to MediaMTX. Use the supplied Nginx settings
+or configure your own proxy to keep HLS query strings out of its logs.
+
 ### Adaptive bitrate
 
 - The worker reads desired streams from the unexposed sidecar listener using an installation-generated

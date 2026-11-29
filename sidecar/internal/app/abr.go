@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/subtle"
 	"encoding/json"
+	"io"
 	"net"
 	"net/http"
 	"net/netip"
@@ -16,6 +17,7 @@ import (
 
 	"mtxui/internal/abr"
 	"mtxui/internal/auth/clientip"
+	"mtxui/internal/liveproxy"
 	"mtxui/internal/store"
 )
 
@@ -38,6 +40,7 @@ func (s *Server) viewerHost(next http.Handler) http.Handler {
 					strings.HasPrefix(r.URL.Path, "/s/") ||
 					strings.HasPrefix(r.URL.Path, "/api/v1/public/") ||
 					strings.HasPrefix(r.URL.Path, "/assets/") || r.URL.Path == "/favicon.svg"):
+			case r.Method == http.MethodOptions && (strings.HasPrefix(r.URL.Path, "/abr/") || strings.HasPrefix(r.URL.Path, "/api/v1/public/hls/")):
 			case r.Method == http.MethodPost && strings.HasPrefix(r.URL.Path, "/whep/"):
 			case (r.Method == http.MethodPatch || r.Method == http.MethodDelete) &&
 				strings.HasPrefix(r.URL.Path, "/rtc-session/"):
@@ -185,8 +188,12 @@ func (s *Server) abrFile(w http.ResponseWriter, r *http.Request) {
 	}
 	st, err := s.d.Store.StreamByName(r.Context(), path)
 	if err != nil || !st.ABREnabled || !s.abrOnline(path) ||
-		(!st.Public && !s.mayWatch(r, path) && !s.abrReadKey(r, path)) {
+		(!st.Public && !s.mayWatch(r, path) && !s.playbackReadKey(r, path)) {
 		http.NotFound(w, r)
+		return
+	}
+	token, allowed := s.authorizeHLS(w, r, path)
+	if !allowed {
 		return
 	}
 	root, err := os.OpenRoot(s.d.Settings.ABRDir)
@@ -209,13 +216,25 @@ func (s *Server) abrFile(w http.ResponseWriter, r *http.Request) {
 	contentType := "video/mp2t"
 	if strings.HasSuffix(file, ".m3u8") {
 		contentType = "application/vnd.apple.mpegurl"
+		if token != "" {
+			body, err := liveproxy.ReadPlaylist(f, token)
+			if err != nil {
+				http.Error(w, "Cannot read playlist", http.StatusBadGateway)
+				return
+			}
+			w.Header().Set("Content-Type", contentType)
+			if r.Method != http.MethodHead {
+				_, _ = io.WriteString(w, body)
+			}
+			return
+		}
 	}
 	w.Header().Set("Content-Type", contentType)
 	w.Header().Set("Cache-Control", "private, no-store")
 	http.ServeContent(w, r, file, info.ModTime(), f)
 }
 
-func (s *Server) abrReadKey(r *http.Request, path string) bool {
+func (s *Server) playbackReadKey(r *http.Request, path string) bool {
 	if s.d.Creds == nil {
 		return false
 	}
@@ -227,7 +246,8 @@ func (s *Server) abrReadKey(r *http.Request, path string) bool {
 		}
 		name, secret, ok = strings.Cut(value, ":")
 		if !ok {
-			return false
+			c, found, err := s.d.Creds.ByToken(r.Context(), value)
+			return err == nil && found && s.d.Creds.Check(c, "read", path, clientip.From(r.Context()).IP, time.Now()) == nil
 		}
 	}
 	c, found, err := s.d.Creds.ByPassword(r.Context(), name, secret)

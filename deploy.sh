@@ -69,10 +69,10 @@ if $source_build; then
   [[ "$root" == "$target" ]] || install -m 0644 "$root/compose.yaml" "$target/compose.yaml"
   install -m 0644 "$root/deploy/compose.behind-proxy.yaml" "$target/compose.behind-proxy.yaml"
   version=local
-  docker build -t ghcr.io/greatmastix/mediamtxui:local "$root"
-  docker build -t ghcr.io/greatmastix/mediamtxui-abr:local -f "$root/abr/Dockerfile" "$root"
+  docker build -t ghcr.io/samuelhalder/mediamtxui:local "$root"
+  docker build -t ghcr.io/samuelhalder/mediamtxui-abr:local -f "$root/abr/Dockerfile" "$root"
 else
-  base=${MTXUI_RELEASE_BASE:-https://github.com/greatmastix/MediaMTXUI/releases/latest/download}
+  base=${MTXUI_RELEASE_BASE:-https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download}
   for file in compose.yaml compose.behind-proxy.yaml; do
     curl -fsSL "$base/$file" -o "$target/$file.download"
     mv "$target/$file.download" "$target/$file"
@@ -96,6 +96,13 @@ site=/etc/nginx/sites-available/mediamtx-ui
 http_site=/etc/nginx/sites-available/mediamtx-ui-http
 enabled=/etc/nginx/sites-enabled/mediamtx-ui
 cert="/etc/letsencrypt/live/$domain"
+cat >/etc/nginx/conf.d/mediamtx-ui-playback.conf <<'EOF'
+map $uri $mediamtx_ui_log_request {
+    default 1;
+    ~^/abr/ 0;
+    ~^/api/v1/(public|live)/hls/ 0;
+}
+EOF
 write_http() {
   local host
   for host in "${hosts[@]}"; do
@@ -103,6 +110,7 @@ write_http() {
 server {
     listen 80;
     server_name $host;
+    access_log /var/log/nginx/access.log combined if=\$mediamtx_ui_log_request;
     location ^~ /.well-known/acme-challenge/ { root /var/www/mediamtx-acme; }
     location / { return 301 https://$host\$request_uri; }
 }
@@ -122,6 +130,7 @@ certbot certonly --webroot --webroot-path /var/www/mediamtx-acme --non-interacti
 cat >"$site" <<EOF
 server {
     listen 443 ssl;
+    access_log /var/log/nginx/access.log combined if=\$mediamtx_ui_log_request;
     server_name ${hosts[*]};
     ssl_certificate $cert/fullchain.pem;
     ssl_certificate_key $cert/privkey.pem;

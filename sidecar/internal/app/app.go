@@ -86,17 +86,18 @@ type Server struct {
 	streams   streamCount
 	owners    owners
 	// sessionNudge wakes the event streams to recheck their sessions (sign-out, deleted users).
-	sessionNudge nudge
-	auto         autoExpose // automatic exposure: leases and what was last opened
-	forwardMu    sync.Mutex // one forwarding change at a time: each rewrites the path's whole forward list
-	holdingMu    sync.Mutex // one change to a stream's holding screen at a time (an upload's commit, a patch, FollowEncoder, a deletion)
-	followed     sync.Map   // stream id -> when its holding version last followed its encoder
-	rec          recordingsState
-	flows        authFlows     // second-factor sign-ins, passkey ceremonies, TOTP setups in progress
-	recWake      chan struct{} // runs the recordings budget now (after a deletion)
-	bk           backupState
-	routes       []Route
-	abrCache     abrStateCache
+	sessionNudge     nudge
+	auto             autoExpose // automatic exposure: leases and what was last opened
+	forwardMu        sync.Mutex // one forwarding change at a time: each rewrites the path's whole forward list
+	holdingMu        sync.Mutex // one change to a stream's holding screen at a time (an upload's commit, a patch, FollowEncoder, a deletion)
+	followed         sync.Map   // stream id -> when its holding version last followed its encoder
+	rec              recordingsState
+	flows            authFlows     // second-factor sign-ins, passkey ceremonies, TOTP setups in progress
+	recWake          chan struct{} // runs the recordings budget now (after a deletion)
+	bk               backupState
+	routes           []Route
+	abrCache         abrStateCache
+	playbackPolicyMu sync.Mutex
 }
 
 // New returns the server.

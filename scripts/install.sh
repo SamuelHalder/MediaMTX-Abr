@@ -3,7 +3,7 @@
 # is missing, asks a few questions (or takes them as options), downloads the release's files into an install folder,
 # starts the stack and prints the address and the setup token. Run it again to upgrade to the newest release.
 #
-#   curl -fsSL https://github.com/greatmastix/MediaMTXUI/releases/latest/download/install.sh | sudo bash
+#   curl -fsSL https://github.com/SamuelHalder/MediaMTX-Abr/releases/latest/download/install.sh | sudo bash
 #
 # Options (all optional; without them it asks):
 #   --public DOMAIN     on the internet at https://DOMAIN, with a certificate from Let's Encrypt
@@ -22,7 +22,7 @@ set -euo pipefail
 # command reading standard input would otherwise swallow the rest of the script. Docker commands also get </dev/null.
 main() {
 
-REPO=greatmastix/MediaMTXUI
+REPO=SamuelHalder/MediaMTX-Abr
 DIR=/opt/mediamtx-ui
 MODE="" DOMAIN="" VIEW_DOMAIN="" EMAIL="" STAGING="" LAN="" VERSION="" YES="" SKIP_CHECKS=""
 # MTXUI_INSTALL_BASE: where the release files come from (tests point it at a checkout's files).

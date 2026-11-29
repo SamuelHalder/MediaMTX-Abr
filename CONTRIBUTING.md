@@ -60,7 +60,8 @@ A change that breaks one of these is wrong even when the tests pass.
    `mediamtx --validate-conf` with the pinned binary), atomically, with a snapshot of every version. Edits are byte
    patches of the lines they change, never a decode/encode round trip.
 5. **Every mutating endpoint is audited**, and has a test that says so.
-6. **No tokens or credentials in URLs** (reverse proxies log them); never log MediaMTX's auth payloads unredacted.
+6. **Keep credentials out of URLs** except the stream-specific tokens on protected HLS links.
+   Keep HLS query strings out of proxy logs and never log MediaMTX's auth payloads unredacted.
 7. **`X-Forwarded-*` only from trusted proxies**, through `internal/auth/clientip`.
 8. **Outbound URLs and user-supplied names go through `internal/netguard` and the path-name validators**; no request
    input ever becomes a filesystem path.
@@ -108,7 +109,7 @@ To release `1.2.3`:
    GitHub first: the workflow creates it.
 
 The tag runs the checks (first of all, that `CHANGELOG.md` has notes for `1.2.3`: without them nothing is published)
-and publishes the multi-arch image to `ghcr.io/greatmastix/mediamtxui` as `1.2.3`, `1.2`, `1` and `latest`
+and publishes the multi-arch image to `ghcr.io/samuelhalder/mediamtxui` as `1.2.3`, `1.2`, `1` and `latest`
 (`.github/workflows/release.yml`). Every push to `main` publishes `edge`, the image `compose.yaml` names on `main`.
 
 It then creates the GitHub release `v1.2.3` with that section of `CHANGELOG.md` as its notes, and attaches the

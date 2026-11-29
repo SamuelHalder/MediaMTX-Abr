@@ -54,7 +54,7 @@ services:
 
   sidecar:
     <<: *hardened
-    image: ghcr.io/greatmastix/mediamtxui:${MTXUI_VERSION:-edge} # a release's copy names its version (release.yml)
+    image: ghcr.io/samuelhalder/mediamtxui:${MTXUI_VERSION:-edge} # a release's copy names its version (release.yml)
     tmpfs: ["/tmp:size=64m,mode=1777"]
     environment:
       # Every setting: docs/config.md. Secrets are never set here: the sidecar generates them into its state.
@@ -87,7 +87,7 @@ services:
 
   abr:
     <<: *hardened
-    image: ghcr.io/greatmastix/mediamtxui-abr:${MTXUI_VERSION:-edge}
+    image: ghcr.io/samuelhalder/mediamtxui-abr:${MTXUI_VERSION:-edge}
     init: true
     environment:
       ABR_ENCODER: ${ABR_ENCODER:-libx264}

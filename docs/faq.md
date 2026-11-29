@@ -42,7 +42,7 @@ internet bandwidth your streams use.
 No. MediaMTX UI is an independent project and is not affiliated with the [MediaMTX](https://github.com/bluenviron/mediamtx)
 project. It runs the official, unmodified MediaMTX image next to its own container, the sidecar, which adds the web
 UI, accounts and everything else. Problems with MediaMTX UI belong in
-[this project's issues](https://github.com/greatmastix/MediaMTXUI/issues), not MediaMTX's.
+[this project's issues](https://github.com/SamuelHalder/MediaMTX-Abr/issues), not MediaMTX's.
 
 ## Is it secure?
 
